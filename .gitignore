@@ -16,6 +16,4 @@ Thumbs.db
 .vscode
 .idea
 
-# deployment blueprint (kept local)
-render.yaml
 
