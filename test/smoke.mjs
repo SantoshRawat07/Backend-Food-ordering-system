@@ -70,7 +70,7 @@ ok(r.status === 400, 'weak new password refused');
 /* ---------- public data exposes no secrets ---------- */
 r = await j('/config');
 const cfgText = JSON.stringify(r.body);
-ok(r.status === 200 && !/welcome2greenleaf|password|pin/i.test(cfgText.replace(/feedbackTags/g, '')), 'public config has no Wi-Fi password / secrets');
+ok(r.status === 200 && !/password|pin/i.test(cfgText.replace(/feedbackTags/g, '')), 'public config has no Wi-Fi password / secrets');
 r = await j('/menu');
 ok(r.status === 200 && r.body.items.length > 0 && r.body.items.every((i) => i.image && i.available), 'public menu: only available items with photos');
 const menu = r.body.items;

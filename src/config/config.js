@@ -42,7 +42,7 @@ export const CAFE = {
   taxRate: Number(process.env.TAX_RATE ?? 0.13),
   wifi: {
     ssid: process.env.WIFI_SSID || 'Greenleaf-Guest',
-    password: process.env.WIFI_PASSWORD || 'welcome2greenleaf',
+    password: process.env.WIFI_PASSWORD || '', // never in code: set it in .env or Dashboard → Settings
     security: process.env.WIFI_SECURITY || 'WPA', // WPA | WEP | nopass
   },
   // Shown on the About page, footer and header. Edit in Dashboard → Settings (the values below are placeholders).
