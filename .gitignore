@@ -1,11 +1,9 @@
 # dependencies
 node_modules
 
-# secrets - never commit. Copy .env.example to .env
+# secrets - never commit. Create your own .env
 .env
 .env.*
-!.env.example
-
 # live data: database, orders, accounts (password hashes), uploaded photos
 data
 *.corrupt-*
@@ -20,3 +18,4 @@ Thumbs.db
 
 # deployment blueprint (kept local)
 render.yaml
+
