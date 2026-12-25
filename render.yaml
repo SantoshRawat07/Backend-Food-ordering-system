@@ -19,7 +19,7 @@ services:
       - key: TRUST_PROXY
         value: "3"                         # Render puts three proxies in front; with 1, all visitors share one login limit
       - key: PUBLIC_URL
-        sync: false                        # your website, https, no trailing slash
+        value: https://food-ordering-system01.vercel.app   # your website, https, no trailing slash
       - key: ADMIN_PASSWORD
         generateValue: true                # random; see or change it on the service's Environment page
       - key: STAFF_PIN
