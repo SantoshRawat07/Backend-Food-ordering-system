@@ -1,19 +1,16 @@
-# Render Blueprint for the API. Put this repo on GitHub, then Render > New + > Blueprint.
-# NOTE: a persistent disk needs a paid instance (Starter or above). On the free plan the database
-# (orders, menu, accounts) and uploaded photos are wiped on every deploy and restart.
+# Render Blueprint for the API (free plan).
+# NOTE: free services have no persistent disk. The database (orders, menu, accounts) and uploaded photos
+# are wiped on every deploy and restart, and after 15 minutes without visitors.
+# To keep data: use "plan: starter", add a disk mounted at /var/data and set DB_FILE=/var/data/db.json.
 services:
   - type: web
     name: greenleaf-api
     runtime: node
     region: singapore                      # closest to Nepal; cannot be changed after the service is created
-    plan: starter
+    plan: free
     buildCommand: npm install
     startCommand: node src/server.js
     healthCheckPath: /api/health
-    disk:
-      name: greenleaf-data
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
       - key: NODE_VERSION
         value: 22
@@ -21,16 +18,12 @@ services:
         value: production
       - key: TRUST_PROXY
         value: "1"
-      - key: DB_FILE
-        value: /var/data/db.json          # photos are stored next to it, in /var/data/uploads
       - key: PUBLIC_URL
         sync: false                        # your website, https, no trailing slash
-      - key: CORS_ORIGINS
-        sync: false                        # optional: extra website addresses, comma separated
       - key: ADMIN_PASSWORD
-        sync: false                        # strong! first start only
+        generateValue: true                # random; see or change it on the service's Environment page
       - key: STAFF_PIN
-        sync: false                        # strong! first start only
+        generateValue: true                # random; see or change it on the service's Environment page
       - key: CAFE_NAME
         value: Greenleaf Café
       - key: CURRENCY
@@ -39,7 +32,7 @@ services:
         value: "0.13"
       - key: WIFI_SSID
         value: Greenleaf-Guest
-      - key: WIFI_PASSWORD
-        sync: false
       - key: WIFI_SECURITY
         value: WPA
+      # Optional, add on the service's Environment page: CORS_ORIGINS (extra website addresses, comma
+      # separated) and WIFI_PASSWORD (shown on the staff QR sheet).
